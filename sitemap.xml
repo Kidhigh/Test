@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://pixellabss.com/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pixellabss.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pixellabss.com/de/"/>
+  </url>
+  <url>
+    <loc>https://pixellabss.com/de/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pixellabss.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pixellabss.com/de/"/>
+  </url>
+  <url>
+    <loc>https://pixellabss.com/lighting-product-animation.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixellabss.com/lighting-3d-rendering.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixellabss.com/privacy.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.2</priority>
+  </url>
+</urlset>
