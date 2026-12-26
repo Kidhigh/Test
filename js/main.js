@@ -962,6 +962,134 @@ if (caseTrack) {
 }
 
 
+/* ==========================================
+   PIXEL LABS — GA4 EVENT TRACKING
+========================================== */
+
+(function () {
+
+    // Send events to Google Analytics
+    function trackEvent(eventName, parameters = {}) {
+        if (typeof window.gtag === "function") {
+            window.gtag("event", eventName, parameters);
+        }
+    }
+
+    // Typeform popup with successful submission tracking
+    const typeformPopup = window.tf.createPopup("fsD9Cz23", {
+
+        onSubmit: function ({ formId }) {
+
+            trackEvent("generate_lead", {
+                form_id: formId
+            });
+
+            console.log("Pixel Labs lead submitted:", formId);
+
+        }
+
+    });
+
+
+    // Track CTA and email clicks
+    document.addEventListener("click", function (event) {
+
+        const link = event.target.closest("a");
+
+        if (!link) return;
+
+        const href = link.getAttribute("href") || "";
+
+        // Typeform CTA buttons
+        if (href.includes("form.typeform.com/to/fsD9Cz23")) {
+
+            event.preventDefault();
+
+            if (link.classList.contains("footer-cta-btn")) {
+
+                trackEvent("contact_click");
+
+            } else {
+
+                trackEvent("start_project_click");
+
+            }
+
+            typeformPopup.open();
+
+            return;
+        }
+
+        // Business email clicks
+        if (href.startsWith("mailto:hello@pixellabss.com")) {
+
+            trackEvent("email_click", {
+                email_type: "business"
+            });
+
+        }
+
+    });
+
+
+    // Track actual section visibility
+    const sectionsToTrack = [
+        {
+            id: "work",
+            event: "portfolio_view"
+        },
+        {
+            id: "services",
+            event: "services_view"
+        }
+    ];
+
+    const trackedSections = new Set();
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    const section = sectionsToTrack.find(
+                        item => item.id === entry.target.id
+                    );
+
+                    if (section && !trackedSections.has(section.id)) {
+
+                        trackedSections.add(section.id);
+
+                        trackEvent(section.event);
+
+                    }
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.5
+        });
+
+        sectionsToTrack.forEach(function (item) {
+
+            const element = document.getElementById(item.id);
+
+            if (element) {
+                observer.observe(element);
+            }
+
+        });
+
+    }
+
+})();
+
+
+
 
 /* ==========================
 CASE STUDY IMAGE ZOOM
